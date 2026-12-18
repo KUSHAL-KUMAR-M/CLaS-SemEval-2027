@@ -4,6 +4,9 @@ import os
 from functools import partial
 from pathlib import Path
 
+# apply_model() sends Python functions to vLLM workers, which requires this flag
+os.environ.setdefault("VLLM_ALLOW_INSECURE_SERIALIZATION", "1")
+
 import torch
 import torch.nn.functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -14,8 +17,7 @@ from utils.hybrid_lape_diffmean_hooks import (
     install_hybrid_hooks,
     set_hybrid_steering,
 )
-
-os.environ.setdefault("VLLM_ALLOW_INSECURE_SERIALIZATION", "1")
+from utils.utils import get_test_questions
 
 
 def load_mean_vectors(steering_dir: str, lang: str) -> torch.Tensor:
@@ -83,7 +85,7 @@ def apply_subspace_mask(
             )
         return out
 
-    # vLLM path: load CPU weights once via safetensors/HF state dict if needed
+    # vLLM path: load CPU weights once to read full down_proj matrices
     temp_model = AutoModelForCausalLM.from_pretrained(
         model_or_name, torch_dtype=torch.float16, device_map="cpu"
     )
@@ -100,29 +102,12 @@ def apply_subspace_mask(
     return out
 
 
-def load_questions(data_dir: str, track: str, source_lang: str, k_questions: int):
-    """Adjust this path if your validation JSONs use a different filename inside data/validation/."""
-    val_dir = Path(data_dir) / "validation"
-    candidates = [
-        val_dir / f"{track}_{source_lang}.json",
-        val_dir / f"{source_lang}.json",
-        val_dir / track / f"{source_lang}.json",
-    ]
-    for path in candidates:
-        if path.exists():
-            with open(path, "r", encoding="utf-8") as f:
-                data = json.load(f)
-            if isinstance(data, dict) and "questions" in data:
-                data = data["questions"]
-            return data[:k_questions]
-    raise FileNotFoundError(
-        f"No validation file found for track={track}, source_lang={source_lang} in {val_dir}"
-    )
-
-
 def build_pairs(args):
     if args.pairs:
         return [tuple(p.split(":")) for p in args.pairs]
+    if args.track:
+        from clas import languages as L
+        return [tuple(p) for p in L.pairs(args.track, args.t3_target)]
     return [(args.source_lang, args.target_lang)]
 
 
@@ -132,9 +117,10 @@ def parse_args():
     ap.add_argument("--backend", type=str, default="hf", choices=["hf", "vllm"])
     ap.add_argument("--mode", type=str, default="hybrid", choices=["diffmean", "masked", "gated", "hybrid"])
     ap.add_argument("--steering_dir", type=str, default="steering/data_llama")
-    ap.add_argument("--activation_mask", type=str, default="steering/activation_mask/llama.lape.pt")
-    ap.add_argument("--data_dir", type=str, default="data")
-    ap.add_argument("--track", type=str, default="t2", choices=["t1", "t2", "t3"])
+    ap.add_argument("--activation_mask", type=str, default="steering/activation_mask/llama.lape5.pt")
+    ap.add_argument("--track", type=str, default=None, choices=["t1", "t2", "t3"],
+                    help="Run all official language pairs of this track")
+    ap.add_argument("--t3_target", type=str, default="ja", help="Target language for track t3")
     ap.add_argument("--output", type=str, default="steering_results_hybrid")
     ap.add_argument("--source_lang", type=str, default="en")
     ap.add_argument("--target_lang", type=str, default="sw")
@@ -170,6 +156,8 @@ def run_hf(args, pairs, masks, meta):
     model.eval()
     install_hybrid_hooks(model)
 
+    test_questions = get_test_questions(k=args.k_questions)
+
     strength_dir = f"strength_{str(args.steering_strength).replace('.', '_')}"
     out_dir = Path(args.output) / args.mode / strength_dir
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -180,6 +168,9 @@ def run_hf(args, pairs, masks, meta):
         out_file = out_dir / f"{src}_to_{tgt}.json"
         if args.skip_existing and out_file.exists():
             print(f"[skip] {out_file}")
+            continue
+        if src not in test_questions:
+            print(f"Warning: No test questions found for {src}")
             continue
 
         # Match diffmean_generate.py: unit-normalized (target - source)
@@ -201,11 +192,7 @@ def run_hf(args, pairs, masks, meta):
                 loaded_model=model,
             )
 
-        questions = load_questions(args.data_dir, args.track, src, args.k_questions)
-        prompts = [
-            q["question"] if isinstance(q, dict) and "question" in q else (q["input"] if isinstance(q, dict) else q)
-            for q in questions
-        ]
+        prompts = test_questions[src]
 
         set_hybrid_steering(
             directions, tgt_masks, src_masks, full_width,
@@ -258,7 +245,7 @@ def run_hf(args, pairs, masks, meta):
             "target_language": tgt,
             "model": args.model,
             "method": f"hybrid_lape_diffmean:{args.mode}:alpha={args.steering_strength}",
-            "track": args.track,
+            "track": args.track or "custom",
             "steering_strength": args.steering_strength,
             "layer_range": f"{args.layer_start}-{args.layer_end - 1}",
             "gate_stats": gate_stats,
@@ -292,6 +279,8 @@ def run_vllm(args, pairs, masks, meta):
         skip_special_tokens=True,
     )
 
+    test_questions = get_test_questions(k=args.k_questions)
+
     strength_dir = f"strength_{str(args.steering_strength).replace('.', '_')}"
     out_dir = Path(args.output) / args.mode / strength_dir
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -303,6 +292,9 @@ def run_vllm(args, pairs, masks, meta):
         if args.skip_existing and out_file.exists():
             print(f"[skip] {out_file}")
             continue
+        if src not in test_questions:
+            print(f"Warning: No test questions found for {src}")
+            continue
 
         raw_diff = load_mean_vectors(args.steering_dir, tgt) - load_mean_vectors(args.steering_dir, src)
         directions = F.normalize(raw_diff, dim=-1)
@@ -312,17 +304,16 @@ def run_vllm(args, pairs, masks, meta):
 
         if args.mode in ("masked", "hybrid") and tgt_masks is not None:
             directions = apply_subspace_mask(
-                directions, tgt_masks, args.model,
-                args.layer_start, args.layer_end,
+                directions,
+                tgt_masks,
+                args.model,
+                args.layer_start,
+                args.layer_end,
                 max_rank=args.max_subspace_rank,
                 preserve_norm=not args.no_preserve_norm,
             )
 
-        questions = load_questions(args.data_dir, args.track, src, args.k_questions)
-        prompts = [
-            q["question"] if isinstance(q, dict) and "question" in q else (q["input"] if isinstance(q, dict) else q)
-            for q in questions
-        ]
+        prompts = test_questions[src]
         conversations = [[{"role": "user", "content": p}] for p in prompts]
 
         llm.apply_model(
@@ -361,7 +352,7 @@ def run_vllm(args, pairs, masks, meta):
             "target_language": tgt,
             "model": args.model,
             "method": f"hybrid_lape_diffmean:{args.mode}:alpha={args.steering_strength}",
-            "track": args.track,
+            "track": args.track or "custom",
             "steering_strength": args.steering_strength,
             "layer_range": f"{args.layer_start}-{args.layer_end - 1}",
             "gate_stats": gate_stats,
@@ -376,6 +367,7 @@ def main():
     args = parse_args()
     masks, meta = load_lape_bundle(args.activation_mask)
     pairs = build_pairs(args)
+    print(f"Running {len(pairs)} pair(s) | mode={args.mode} | backend={args.backend}")
     if args.backend == "hf":
         run_hf(args, pairs, masks, meta)
     else:
