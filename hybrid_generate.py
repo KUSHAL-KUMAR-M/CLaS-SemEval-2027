@@ -287,6 +287,17 @@ def run_vllm(args, pairs, masks, meta):
     lang_to_idx = meta["language_to_index"]
     full_width = meta["intermediate_size"]
 
+    # Add right before `for src, tgt in pairs:` inside run_vllm()
+    down_proj_cache = {}
+    if args.mode in ("masked", "hybrid"):
+        tmp = AutoModelForCausalLM.from_pretrained(
+            args.model, torch_dtype=torch.float16, device_map="cpu"
+        )
+        tmp_layers = get_model_layers(tmp)
+        for idx in range(args.layer_start, args.layer_end):
+            down_proj_cache[idx] = tmp_layers[idx].mlp.down_proj.weight.detach().clone()
+        del tmp
+
     for src, tgt in pairs:
         out_file = out_dir / f"{src}_to_{tgt}.json"
         if args.skip_existing and out_file.exists():
@@ -303,15 +314,14 @@ def run_vllm(args, pairs, masks, meta):
         src_masks = masks[lang_to_idx[src]] if src in lang_to_idx else None
 
         if args.mode in ("masked", "hybrid") and tgt_masks is not None:
-            directions = apply_subspace_mask(
-                directions,
-                tgt_masks,
-                args.model,
-                args.layer_start,
-                args.layer_end,
-                max_rank=args.max_subspace_rank,
-                preserve_norm=not args.no_preserve_norm,
-            )
+            for idx in range(args.layer_start, args.layer_end):
+                directions[idx] = project_onto_lape_subspace(
+                    directions[idx],
+                    down_proj_cache[idx],
+                    tgt_masks[idx],
+                    max_rank=args.max_subspace_rank,
+                    preserve_norm=not args.no_preserve_norm,
+                )
 
         prompts = test_questions[src]
         conversations = [[{"role": "user", "content": p}] for p in prompts]
