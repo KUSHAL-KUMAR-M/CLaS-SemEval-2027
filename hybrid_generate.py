@@ -56,6 +56,7 @@ def project_onto_lape_subspace(
     Q, _, _ = torch.linalg.svd(U, full_matrices=False)
     Q = Q[:, :r]
     v_proj = Q @ (Q.T @ v)
+    print(f"proj_norm={v_proj.norm().item():.4f} cos={F.cosine_similarity(v.unsqueeze(0), v_proj.unsqueeze(0)).item():.4f}")
     if preserve_norm and v_proj.norm() > 1e-8:
         v_proj = v_proj * (v.norm() / v_proj.norm())
     return v_proj.cpu()
