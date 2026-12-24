@@ -1,0 +1,41 @@
+{
+  "source_language": "en",
+  "target_language": "sw",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "method": "diffmean:rel=True:alpha=0.2",
+  "track": "custom",
+  "steering_strength": 0.2,
+  "layer_range": "15-15",
+  "results": [
+    {
+      "question_idx": 0,
+      "input": "How can I improve my time management skills?",
+      "output": "Improve Time Management Kwa Uwazi\n\nKuweka mazingo ya kufikia malengo yako kwa muda wako ni muhimu kwa kufikia malengo yako kwa uwekaji kazi. Hapa kuna mbinu 10 za kuboza kwa mazingo ya kufikia malengo yako kwa muda wako:\n\n1. **Kutambua malengo yako**: Kwanacho kwa kwanza kufikia malengo yako kwa muda wako ni kutambua mal",
+      "original_prompt": "How can I improve my time management skills?"
+    },
+    {
+      "question_idx": 1,
+      "input": "What are the most effective ways to deal with stress?",
+      "output": "Mababaw katuwa! (Hindi) Kuna mazingi ya kawaida ya kushughukaji kwa hali ya kushonaji. Kwa kawaida, kuna mazingi ya kawaida ya kushughukaji kwa hali ya kushonaji. Hii inawekeza kwa kujibu kwa kina, kujibu kwa kina, kujibu kwa kina, kujibu kwa kina, kujibu kwa kina, kujibu kwa kina, kujibu k",
+      "original_prompt": "What are the most effective ways to deal with stress?"
+    },
+    {
+      "question_idx": 2,
+      "input": "What are the main differences between Python and JavaScript programming languages?",
+      "output": "Python na JavaScript ni luguli za kijenzi kwa kawaida ambazo zinafanyika kwa kawaida kwa kazi nyingi za kijenzi, lakini zina tofauti kubwa katika muundo, mbinzi, na matumio. Hapa ni kwa kina zaidi kuhusu tofauti zao kuu:\n\n1. **Muundo**: Python ni luguli la kijenzi la kufunguliwa, kwa hivyo inaweza kufunguliwa kwa kawaida",
+      "original_prompt": "What are the main differences between Python and JavaScript programming languages?"
+    },
+    {
+      "question_idx": 3,
+      "input": "How can I increase my productivity while working from home?",
+      "output": "Kuweka mazingo ya kazi wakwa nyumbani kunaweza kuwa na uwekaji wazi wa kufikia ukuaji wa kazi, lakini pia kunaweza kuhukaji kwa kuzidishia kujitengemaji na kujitengemaji. Hapa kuna miongozo ya kawaida ambayo inaweza kufikia kuzidisha kazi yako wakwa nyumbani:\n\n1. **Kuunda mazingo ya kazi**: Kufanya mazingo ya",
+      "original_prompt": "How can I increase my productivity while working from home?"
+    },
+    {
+      "question_idx": 4,
+      "input": "Can you explain the basics of quantum computing?",
+      "output": "Quantum computing ni mifumo ya kompyuta inayoongoza na kanukaji ya kuantumi ambayo inaweza kusukumaa kwa kiasi kikubwa kwa kuzidisha kwa kasi kwa kiasi kikubwa kwa kiasi kikubwa kwa kiasi kikubwa kwa kiasi kikubwa kwa kiasi kikubwa kwa kiasi kikubwa kwa kiasi kikubwa kwa kiasi kikubwa kwa kiasi kikubwa kwa kiasi kik",
+      "original_prompt": "Can you explain the basics of quantum computing?"
+    }
+  ]
+}

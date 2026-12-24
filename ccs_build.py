@@ -24,7 +24,7 @@ def compute_ccs_from_means_only(
     layers: List[int],
     k: int = 16,
     r: float = 1.0,
-) -> Tuple_out:
+) -> tuple:
     """
     Fast zero-GPU approximation using existing mean.{lang}.pt files (S_c = δ_c δ_c^T).
     Because 23 centered means span at most a 22-D subspace, this runs in milliseconds via QR.

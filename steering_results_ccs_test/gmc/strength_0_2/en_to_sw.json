@@ -1,0 +1,41 @@
+{
+  "source_language": "en",
+  "target_language": "sw",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "method": "gmc:rel=True:alpha=0.2",
+  "track": "custom",
+  "steering_strength": 0.2,
+  "layer_range": "15-15",
+  "results": [
+    {
+      "question_idx": 0,
+      "input": "How can I improve my time management skills?",
+      "output": "Improving time management skills involves a combination of strategies, habits, and mindset changes. Here are some tips to help you get started:\n\n1. **Set clear goals**: Identify what you want to achieve and set specific, measurable, achievable, relevant, and time-bound (SMART) goals. Break down large goals into smaller, manageable tasks.\n2. **Use a planner or calendar**: Write down all your tasks, appointments, and deadlines. Use a planner, calendar, or app to stay organized and keep track of time.\n3. **Prioritize tasks**: Identify tasks that are urgent and important, and prioritize them first. Use the Eisenhower",
+      "original_prompt": "How can I improve my time management skills?"
+    },
+    {
+      "question_idx": 1,
+      "input": "What are the most effective ways to deal with stress?",
+      "output": "Dealing with stress is essential for maintaining mental and physical health. Here are some effective ways to manage stress:\n\n1. **Exercise**: Engage in physical activity like walking, running, yoga, or dancing. Exercise reduces stress hormones, improves mood, and boosts energy.\n2. **Meditation**: Practice mindfulness meditation, deep breathing, or guided meditation to calm the mind and reduce stress.\n3. **Sleep**: Get enough sleep (7-8 hours) to help your body and mind recover from stress.\n4. **Connect with nature**: Spend time outdoors, go for a walk, or sit in a park to reduce stress and",
+      "original_prompt": "What are the most effective ways to deal with stress?"
+    },
+    {
+      "question_idx": 2,
+      "input": "What are the main differences between Python and JavaScript programming languages?",
+      "output": "Python and JavaScript are two of the most popular programming languages in the world, but they have different origins, use cases, and characteristics. Here are the main differences:\n\n**1. Origin**\n\n* Python: Created in 1991 by Guido van Rossum, a Dutch programmer, at the National Institute for Research in Kenya. Python is a general-purpose language that was designed to be easy to learn and use.\n* JavaScript: Created in 1995 by Brendan Eich, a programmer at Netscape, in just 10 days. JavaScript is a client-side scripting language that was designed to add interactivity to web pages.\n\n**2",
+      "original_prompt": "What are the main differences between Python and JavaScript programming languages?"
+    },
+    {
+      "question_idx": 3,
+      "input": "How can I increase my productivity while working from home?",
+      "output": "Here are some tips to help you increase your productivity while working from home:\n\n1. **Create a dedicated workspace**: Designate a specific area of your home as your workspace and keep it organized and clutter-free. This will help you separate work from personal life.\n2. **Set a schedule**: Create a routine that includes regular working hours, breaks, and time for exercise or relaxation. Sticking to a schedule will help you stay focused and avoid procrastination.\n3. **Minimize distractions**: Eliminate or minimize distractions such as TV, social media, and phone notifications. Use tools like website blockers or phone apps to help you stay on",
+      "original_prompt": "How can I increase my productivity while working from home?"
+    },
+    {
+      "question_idx": 4,
+      "input": "Can you explain the basics of quantum computing?",
+      "output": "Quantum computing is a new paradigm in computing that uses the principles of quantum mechanics to perform calculations that are beyond the capabilities of classical computers. Here are the basics:\n\n**Classical vs. Quantum Computing**\n\nClassical computers use bits to store and process information, where a bit is either 0 or 1. Quantum computers, on the other w, use qubits (quantum bits) that can exist in multiple states simultaneously, known as superposition. This means a qubit can be 0, 1, or both 0 and 1 at the same time.\n\n**Key Principles of Quantum Computing**\n\n1. **Super",
+      "original_prompt": "Can you explain the basics of quantum computing?"
+    }
+  ]
+}

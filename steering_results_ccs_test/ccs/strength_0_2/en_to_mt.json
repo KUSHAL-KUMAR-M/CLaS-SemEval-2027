@@ -1,0 +1,41 @@
+{
+  "source_language": "en",
+  "target_language": "mt",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "method": "ccs:rel=True:alpha=0.2",
+  "track": "custom",
+  "steering_strength": 0.2,
+  "layer_range": "15-15",
+  "results": [
+    {
+      "question_idx": 0,
+      "input": "How can I improve my time management skills?",
+      "output": "Improving your time management skills can help you be more productive, reduce stress, and achieve your goals. Here are some tips to help you do so:\n\n1. **Set clear goals**: Establish short-term and long-term goals that are specific, measurable, achievable, relevant, and time-bound (SMART). Break down large goals into smaller, manageable tasks.\n2. **Use a planner or calendar**: Write down all your tasks, appointments, and deadlines in a planner or calendar. Digital tools like Google Calendar, Trello, or Asana can also help you stay organized.\n3. **Prioritize tasks**: Identify the most important and urgent",
+      "original_prompt": "How can I improve my time management skills?"
+    },
+    {
+      "question_idx": 1,
+      "input": "What are the most effective ways to deal with stress?",
+      "output": "Dealing with stress effectively requires a combination of strategies that cater to your physical, emotional, and mental well-being. Here are some of the most effective ways to manage stress:\n\n1. **Exercise**: Regular physical activity helps reduce stress levels by releasing endorphins, which are natural mood-boosters. Engage in activities like walking, jogging, yoga, or any other form of exercise that you enjoy.\n2. **Meditation**: Meditation is a powerful tool for managing stress. It helps calm the mind, reduce anxiety, and improve focus. You can start with short sessions of 5-10 minutes and gradually increase the duration",
+      "original_prompt": "What are the most effective ways to deal with stress?"
+    },
+    {
+      "question_idx": 2,
+      "input": "What are the main differences between Python and JavaScript programming languages?",
+      "output": "**Python vs JavaScript: Main Differences**\n\nPython and JavaScript are two of the most popular programming languages used in web development, scripting, and general-purpose programming. While they share some similarities, they have distinct differences in terms of syntax, use cases, and execution environments.\n\n**1. Syntax**\n\n* **Python**: Python's syntax is more concise, readable, and indent-based. It uses a more static typing system, which means you need to declare the data type of a variable before using it.\n* **JavaScript**: JavaScript's syntax is more dynamic, with a focus on dynamic typing and a more flexible syntax. It uses a semicolon (;",
+      "original_prompt": "What are the main differences between Python and JavaScript programming languages?"
+    },
+    {
+      "question_idx": 3,
+      "input": "How can I increase my productivity while working from home?",
+      "output": "Increasing productivity while working from home requires a combination of strategies that help you stay focused, organized, and motivated. Here are some tips to help you achieve that:\n\n1. **Create a dedicated workspace**: Designate a specific area of your home as your workspace and keep it organized and clutter-free. This will help you separate your work from your personal life and avoid distractions.\n2. **Establish a routine**: Set a regular schedule for your work hours and stick to it, just as you would if you were working in an office. This will help you stay on track and avoid procrastination.\n3. **Minimize distractions**: Eliminate or",
+      "original_prompt": "How can I increase my productivity while working from home?"
+    },
+    {
+      "question_idx": 4,
+      "input": "Can you explain the basics of quantum computing?",
+      "output": "Quantum computing is a paradigm shift in computing that's based on the principles of quantum mechanics. It's a new way of processing inforrmation that's different from the classical computing we're familiar with. Here are the basics:\n\n**Qubits (Quantum Bits)**\n\nIn classical computing, a bit is a 0 or a 1. In quantum computing, a qubit (quantum bit) is a 0, a 1, or a superposition of both 0 and 1 simultaneously. This means a qubit can exist in multiple states at the same time, which is known as a qubit's",
+      "original_prompt": "Can you explain the basics of quantum computing?"
+    }
+  ]
+}

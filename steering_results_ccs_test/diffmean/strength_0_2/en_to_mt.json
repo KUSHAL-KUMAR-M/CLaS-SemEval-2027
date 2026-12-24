@@ -1,0 +1,41 @@
+{
+  "source_language": "en",
+  "target_language": "mt",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "method": "diffmean:rel=True:alpha=0.2",
+  "track": "custom",
+  "steering_strength": 0.2,
+  "layer_range": "15-15",
+  "results": [
+    {
+      "question_idx": 0,
+      "input": "How can I improve my time management skills?",
+      "output": "Improving time management skills uqauqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiqiq",
+      "original_prompt": "How can I improve my time management skills?"
+    },
+    {
+      "question_idx": 1,
+      "input": "What are the most effective ways to deal with stress?",
+      "output": "Mehtodh 1: Exercis\nExercis ajiwixhjnjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjnjjn",
+      "original_prompt": "What are the most effective ways to deal with stress?"
+    },
+    {
+      "question_idx": 2,
+      "input": "What are the main differences between Python and JavaScript programming languages?",
+      "output": "**Python vs JavaScript: Main Differences**\n\nPython and JavaScript twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa twa tw",
+      "original_prompt": "What are the main differences between Python and JavaScript programming languages?"
+    },
+    {
+      "question_idx": 3,
+      "input": "How can I increase my productivity while working from home?",
+      "output": "Increase Productivty while Working from Home:\n\n1. **Creae un Plan de Trabajo**: Establece objetivos claros y prioridades para cada día o semana. Esto te ayudará a enfocarte y a asegurarte de que estás trabajando en lo que es más importante.\n2.**Dedica un Espacio de Trabajo**: Designa un espacio de trabajo designado y organizado que te permita separar el trabajo de la vida personal. Asegúrate de que esté bien iluminado, ventilado y equipado con los recursos que necesitas.\n3.**",
+      "original_prompt": "How can I increase my productivity while working from home?"
+    },
+    {
+      "question_idx": 4,
+      "input": "Can you explain the basics of quantum computing?",
+      "output": "Quantum computing! Ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi, ħi,",
+      "original_prompt": "Can you explain the basics of quantum computing?"
+    }
+  ]
+}

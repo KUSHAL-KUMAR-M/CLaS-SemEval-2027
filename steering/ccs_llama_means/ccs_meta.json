@@ -1,0 +1,34 @@
+{
+  "mode": "means_only",
+  "layers": [
+    15,
+    20
+  ],
+  "k": 16,
+  "r": 1.0,
+  "languages": [
+    "ar",
+    "cs",
+    "de",
+    "el",
+    "en",
+    "es",
+    "fa",
+    "fr",
+    "hi",
+    "it",
+    "ja",
+    "ka",
+    "ko",
+    "mt",
+    "no",
+    "ru",
+    "sk",
+    "sw",
+    "th",
+    "tr",
+    "uk",
+    "vi",
+    "zh"
+  ]
+}

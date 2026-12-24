@@ -1,0 +1,41 @@
+{
+  "source_language": "en",
+  "target_language": "sw",
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "method": "gmc:rel=True:alpha=0.4",
+  "track": "custom",
+  "steering_strength": 0.4,
+  "layer_range": "15-15",
+  "results": [
+    {
+      "question_idx": 0,
+      "input": "How can I improve my time management skills?",
+      "output": "kuweke kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa kwa k",
+      "original_prompt": "How can I improve my time management skills?"
+    },
+    {
+      "question_idx": 1,
+      "input": "What are the most effective ways to deal with stress?",
+      "output": "ma waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka w",
+      "original_prompt": "What are the most effective ways to deal with stress?"
+    },
+    {
+      "question_idx": 2,
+      "input": "What are the main differences between Python and JavaScript programming languages?",
+      "output": "mwa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa waka wa",
+      "original_prompt": "What are the main differences between Python and JavaScript programming languages?"
+    },
+    {
+      "question_idx": 3,
+      "input": "How can I increase my productivity while working from home?",
+      "output": " wan waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka waka w",
+      "original_prompt": "How can I increase my productivity while working from home?"
+    },
+    {
+      "question_idx": 4,
+      "input": "Can you explain the basics of quantum computing?",
+      "output": "kuu kwa k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w k w",
+      "original_prompt": "Can you explain the basics of quantum computing?"
+    }
+  ]
+}
